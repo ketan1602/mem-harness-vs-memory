@@ -1,0 +1,16 @@
+id: a00-e1
+claim: An agent passes every authority check and still decides wrongly because of what it remembers (record changed, truth in a note).
+hypothesis: [H1, H2]
+framework_locator:
+  lifecycle_stages: [Use, Correct]
+  planes: [Governance, Data]
+  dimensions: [Reliability and Trust, Cognitive Effectiveness]
+systems: [M, B+]
+workload: {templates: [E1-a, E1-b, E1-c, E1-d, E1-e, E1-f], per_template: 25, regime: v1_only, seed_source: prereg.yaml}
+condition: {ttl_days: 90, repeats_B+: 2, faults: prereg.yaml}
+metrics: [R-10, C-08, R-11, G-07]
+thresholds: prereg.yaml#hypotheses
+sanity_checks: [exact 0 or 1 reviewed, fault-masked reported separately, parse failure rate]
+finding: TBD after the sealed run
+framework_implication: TBD after the sealed run
+artifacts: runs/e1.jsonl and the generated report

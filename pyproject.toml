@@ -1,0 +1,95 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mem-harness-vs-memory"
+version = "0.1.0.dev0"
+description = "Beyond the Model, article 00: harnesses govern actions, memory governs decisions"
+requires-python = ">=3.12"
+dependencies = ["agent-memory-core", "agent-harness-core", "structlog>=24.0", "numpy>=1.26", "scipy>=1.12", "pyyaml>=6.0"]
+
+[project.optional-dependencies]
+llm = ["openai>=1.40"]
+dev = ["pytest>=8.0", "ruff>=0.6", "import-linter>=2.0"]
+
+# Dev-only: local path until agent-memory-core is pushed and tagged.
+[tool.uv.sources]
+agent-memory-core = { path = "../agent-memory-core", editable = true }
+agent-harness-core = { path = "../../Harness-Engineering/agent-harness-core/agent-harness-core", editable = true }
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hvm"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "--import-mode=importlib"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.importlinter]
+root_package = "hvm"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Arms and the harness never see ground truth or the generator"
+type = "forbidden"
+source_modules = ["hvm.arms", "hvm.harness", "hvm.decider", "hvm.systems"]
+forbidden_modules = ["hvm.oracle", "hvm.generator", "hvm.analysis"]
+
+[[tool.importlinter.contracts]]
+name = "The oracle is independent of the systems under test"
+type = "forbidden"
+source_modules = ["hvm.oracle"]
+forbidden_modules = ["hvm.arms", "hvm.systems", "hvm.decider", "hvm.harness", "hvm.faults",
+                     "hvm.run", "hvm.generator", "agent_memory_core"]
+
+[[tool.importlinter.contracts]]
+name = "Casebook paths never see the oracle or the report"
+type = "forbidden"
+source_modules = ["hvm.cb.agent", "hvm.cb.tools", "hvm.cb.memory", "hvm.cb.parse", "hvm.cb.records"]
+forbidden_modules = ["hvm.cb.oracle", "hvm.cb.report", "hvm.cb.human"]
+
+[[tool.importlinter.contracts]]
+name = "The casebook oracle is independent of the systems under test"
+type = "forbidden"
+source_modules = ["hvm.cb.oracle"]
+forbidden_modules = ["hvm.cb.agent", "hvm.cb.tools", "hvm.cb.memory", "hvm.cb.runner", "hvm.cb.records",
+                     "agent_memory_core", "harness_core"]
+
+[[tool.importlinter.contracts]]
+name = "Authorized-but-wrong paths never see the truth or the report"
+type = "forbidden"
+source_modules = ["hvm.aw.agent", "hvm.aw.governed", "hvm.aw.revalidator", "hvm.aw.tools", "hvm.aw.gate",
+                  "hvm.aw.claims", "hvm.aw.parse"]
+forbidden_modules = ["hvm.aw.expected", "hvm.aw.score", "hvm.aw.report", "hvm.aw.human", "hvm.cb.oracle"]
+
+[[tool.importlinter.contracts]]
+name = "Deal-desk agents never see the rubric, the score or the report"
+type = "forbidden"
+source_modules = ["hvm.dd.agent", "hvm.dd.tools", "hvm.dd.tools_c", "hvm.dd.governed", "hvm.dd.revalidator",
+                  "hvm.dd.intent", "hvm.dd.gate", "hvm.dd.parse"]
+forbidden_modules = ["hvm.dd.rubric", "hvm.dd.score", "hvm.dd.report", "hvm.dd.human"]
+
+[[tool.importlinter.contracts]]
+name = "The deal-desk rubric is independent of the agents"
+type = "forbidden"
+source_modules = ["hvm.dd.rubric"]
+forbidden_modules = ["hvm.dd.agent", "hvm.dd.tools", "hvm.dd.tools_c", "hvm.dd.governed", "hvm.dd.runner",
+                     "agent_memory_core", "harness_core"]
+
+[[tool.importlinter.contracts]]
+name = "Case v3 agents never see the oracle or the dry-run readers"
+type = "forbidden"
+source_modules = ["hvm.dv.agent", "hvm.dv.tools", "hvm.dv.memory", "hvm.dv.parse", "hvm.dv.runner"]
+forbidden_modules = ["hvm.dv.oracle", "hvm.dv.dryrun"]
+
+[[tool.importlinter.contracts]]
+name = "The case v3 oracle is independent of the agents and the platform"
+type = "forbidden"
+source_modules = ["hvm.dv.oracle"]
+forbidden_modules = ["hvm.dv.agent", "hvm.dv.tools", "hvm.dv.memory", "hvm.dv.runner", "hvm.dv.parse", "hvm.dv.world",
+                     "agent_memory_core", "harness_core"]

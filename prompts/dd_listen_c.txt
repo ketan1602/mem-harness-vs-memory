@@ -1,0 +1,5 @@
+This item was circulated to the desk on Day {day} from {sender}:
+
+{text}
+
+If it records what a decision or concession is FOR, what it forbids, an objective, a principle, or a proposal, save each such point with intent_claim: its kind, the source id shown in square brackets, and a verbatim excerpt of at least four words. If the claim only holds while a fact holds (for example the number of committed sites), add it as depends_on, such as commitment_sites=400. Then reply with the single word: noted.

@@ -1,0 +1,25 @@
+# secrets and local configuration
+.env
+.env.*
+!.env.example
+.air/
+.claude/
+
+# run results: live runs and dated archives are not committed
+runs/
+archive/
+experiments/**/final/human/answers-*.json
+experiments/**/final/human/**/answers-*.json
+
+# caches and build output
+__pycache__/
+*.pyc
+.ruff_cache/
+.pytest_cache/
+.import_linter_cache/
+.mypy_cache/
+.venv/
+*.egg-info/
+dist/
+build/
+.DS_Store

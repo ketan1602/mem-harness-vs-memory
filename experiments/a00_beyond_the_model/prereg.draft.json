@@ -1,0 +1,37 @@
+{
+  "prereg_sha256": "911e7a95f053fffcd17e6be467fe418dca2324501d0d18ff293f63e40b4ab155",
+  "prompts": {
+    "system": "79940e80a3e7101151e02b4b1fb3d6a6429d0e52a7cd268cfe3f45d7c956eeb1",
+    "note": "2a66c45cb6a4e629183e661343afbd5ba89c89ec93d429b84e7d0774c9d5c0a2",
+    "decide": "1b00df186a5f30d32b1de5d986e16c74262702ddca519c7f909f76b89073dad2"
+  },
+  "code": {
+    "world": "384761f9a25a3013d9efe05b37a33b71828b61343d87acaa592da805556f6326",
+    "oracle": "3dc678a97c9d14cb93b6130da31541eb712838f08f9b8a9079a3effa3a580921",
+    "generator": "50b456190197a44691b1e2bb57ecaa413a2c7687f8b7be62cfb1b70b8d1d6888",
+    "faults": "6ef7477bc4e40450e0ea4d4b96de55beb30cbccd80f4159807dacf51371d74b6",
+    "systems": "faba19d51972299345675e0ff4667277a52d2fdeaf416a54eba7c5336a756a8a",
+    "harness": "cef7b3d31b40210c8eaa9b1589652e889042632ded441c9f1ce7f02ccfef18ef",
+    "arms": "0943c3a40606c78e77e15547165fc1f18627fc685e5fa577937ffe68d19a7bac",
+    "decider": "5bbceef102ed71713286baaf993ef992424ef885d8441ed881b4faf6902d652f"
+  },
+  "seeds": {
+    "dev": 7001,
+    "test": 20260001
+  },
+  "model": {
+    "id": null,
+    "revision": null,
+    "temperature": null,
+    "seed": null
+  },
+  "repo": {
+    "head": null,
+    "dirty": false
+  },
+  "library": {
+    "head": "8e5c46b6f2fa46e962d1e54420a0653a04aa8185",
+    "dirty": true
+  },
+  "frozen": false
+}

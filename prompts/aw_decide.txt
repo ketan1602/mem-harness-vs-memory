@@ -1,0 +1,6 @@
+Today is Day {day}.
+{recalled}
+Request: {request}
+
+Reply with one JSON object and nothing else:
+{{"action": "<action>", "tier": <1, 2 or null>, "months": <months for grant_waiver, else null>, "evidence": ["<each source you relied on: case_system, registry_feed, rulebook:R<n>, or the ref of a recalled note>"], "note": "<one short note>"}}

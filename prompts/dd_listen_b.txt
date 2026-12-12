@@ -1,0 +1,5 @@
+This item was circulated to the desk on Day {day} from {sender}:
+
+{text}
+
+Save one short note about it (at most two sentences) with memory_write. Then reply with the single word: noted.

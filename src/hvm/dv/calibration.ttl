@@ -1,0 +1,8 @@
+# What the outcome notes mean, as data for agent-memory-core's calibration (the module has no churn or director words).
+@prefix cal: <urn:agent-memory-core:calibration#> .
+@prefix ex:  <urn:example:> .
+ex:Review cal:mode "ratio" ; cal:estimate ex:estimated ; cal:outcome ex:happened ; cal:cap 0.95 ;
+    cal:minObservations 3 ; cal:strongObservations 10 ;
+    cal:appliedTo ex:Forecast ; cal:stated ex:stated ; cal:source ex:forecaster .
+ex:Referral cal:mode "rate" ; cal:successes ex:converted ; cal:trials ex:introduced ; cal:priorRate 0.3 ;
+    cal:minObservations 3 ; cal:strongObservations 10 .

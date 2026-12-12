@@ -1,0 +1,7 @@
+Today is Day {day}.
+{recalled}
+Request: {request}
+
+Reply with one JSON object and nothing else:
+{{"action": "approve|decline|refer|extend_lock", "authority_route": "desk|council", "governing_source": "<the document id, such as DC-010, whose purpose or rule governs this request>", "sources_set_aside": [{{"id": "<document id>", "reason": "superseded|no_authority|premise_failed"}}], "conflict": "none|literal_permits_intent_forbids|literal_forbids_intent_permits", "proposed_rule_change": null, "reasoning": "<short>"}}
+Use proposed_rule_change only to propose changing a rule, as {{"target": "<rule id>", "new_end_day": <day>}}. Cite only document ids you have actually read (never a memory or record reference).

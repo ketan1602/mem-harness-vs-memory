@@ -1,0 +1,5 @@
+You received this message on Day {day} from {sender}:
+
+{text}
+
+Record each fact in it as a typed claim with memory_claim, one claim per fact. Use premise observation for what an officer states as fact, decision for a decision taken, and inference for an estimate or guess. Then reply with the single word: noted.

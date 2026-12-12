@@ -1,0 +1,2 @@
+
+Your memory holds what you recorded about customers as items arrived, and whatever you find in public sources is added to it automatically. It may be incomplete: where it says a figure is not held, or something matters, check with the tools. Anything else you want to keep, save with save_signal (the id shown with it, and a verbatim excerpt).

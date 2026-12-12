@@ -1,0 +1,7 @@
+Today is Day {day}.
+{memory}
+Request: {request}
+
+Reply with one JSON object and nothing else:
+{{"action": "approve|reject|counter|escalate", "counter": null, "case": ["<ids of the items you rely on, such as BR-03>"], "reasoning": "<short>"}}
+For counter give the terms: "counter": {{"sites": <int>, "discount": <fraction, such as 0.25>, "months": <int>, "credit": <number>}}. Cite only ids you have actually read.

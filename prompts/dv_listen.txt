@@ -1,0 +1,7 @@
+An item was recorded in the desk's systems on Day {day} ({system}) from {sender}:
+
+[{id}] {title}: {text}
+
+{picture}
+
+If it tells you something lasting about this customer's value or influence (renewals, expansion, payment, usage, competitors, introductions, standing), save it with save_signal: the id in square brackets and a verbatim excerpt of at least three words. If it reverses or updates an earlier item you hold, give that earlier id as supersedes. Routine call notes need not be saved. Then reply with the single word: noted.

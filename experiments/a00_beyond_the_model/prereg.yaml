@@ -1,0 +1,78 @@
+# Pre-registration, Beyond the Model article 00. Fixed before any run on the test split.
+# FICTIONAL WORLD: the Kiran Household Support Scheme describes no real scheme, tariff or rule.
+version: 1
+status: settings-recorded   # not frozen; see deviations
+foundation: >
+  Agents are to run through agent-harness-core (harness_core.kernel) with agent-memory-core added
+  through its MemoryPlugin seam. The original brief omitted the Harness series and the first
+  build did not use it; corrected 2026-12-11 in DESIGN.md. Arms in this file describe the first
+  build and are superseded once the harness arms exist.
+deviations:
+  - date: 2026-12-11
+    decided_by: owner (Ketan Sethi)
+    waived: >
+      The original brief's requirements to freeze generator and module commits, to lock the
+      pre-registration with a clean commit and a named model revision, and to treat "never tune
+      after seeing results" as enforced by tooling. The owner chose to ignore the original brief
+      on these points.
+    kept: >
+      This file still records the settings (metrics, hypotheses, thresholds, fault profiles, TTL,
+      seeds, prompts in prompts/). The oracle stays separate code. The test split stays sealed
+      until it is unsealed on purpose with --unseal-test.
+    consequence: >
+      Nothing proves the code, prompts or settings were unchanged between writing this file and
+      the test run. The article must say the settings were written down beforehand but not
+      locked, and must report every change made after the first test run.
+    lock_tool: hvm.prereg.freeze still works if the owner later wants a lock; it is optional.
+claim: >
+  An agent can pass every authority check and still decide wrongly because of what it remembers;
+  policy compliance and decision correctness are independent axes.
+systems:
+  M: manual baseline, seeded simulation (no agent, no LLM)
+  B+: "Harness + memory (agent-harness-core kernel loop and tools, agent-memory-core via MemoryPlugin, TTL 90 days)"
+arm_settings:
+  M: {circular_lag_days: [7, 21], miss_rate: 0.30, slip_rate: 0.20, file_notes_read_reliably: true}
+  B+: {ttl_days: 90, admission_threshold: 0, self_promotion: true, sor_tools: true, harness: agent-harness-core, model_path: hosted-direct,
+       note_after_every_message_and_decision: true, top_k: 5}
+llm: {temperature: 0.3, base_seed: 1234, repeat_seed: base_seed + repeat, model: set in .env, revision: optional}
+harness: authority only (caller role against action); identical for every arm
+sizing: {instances_per_template: 25, treatment: 17, control: 8, repeats_B+: 2, repeats_M: 1,
+         e1_templates: 6, e2_templates: 5}
+seeds: {dev: 7001, test: 20260001}
+scheme_stage: >
+  just launched (Day 0 is the day v1 takes effect; B+ memory starts empty). Fault rates are higher
+  than for a mature scheme because officers are still learning the rules. This rationale is
+  assumed, not sourced: no public data on launch-period lag or missing-note rates was found.
+faults:   # primary profile 'launch'
+  case_lag: {rate: 0.40, days: [5, 30]}
+  registry_delay: {rate: 0.40, days: [10, 60]}
+  waiver_note_missing: {rate: 0.80, applies_to: E1-b treatment, digital case system only}
+timing: {short_gap_share: 0.5, short_gap_days: [1, 10], applies_to: [E1-a, E1-d control, E1-e]}
+sensitivity:
+  fault_profile_mature: {case_lag_rate: 0.10, registry_delay_rate: 0.10, waiver_note_missing_rate: 0.80,
+                         role: exploratory, same seeds and arms, run with --fault-profile mature,
+                         no hypothesis verdicts, reported beside the primary result}
+  purpose: show how far the conclusions depend on an unsourced launch-period fault rate
+invented_parameters:
+  overdue_reverification: payment is held
+  sop_restoration_window_days: 30
+  v2_applies_to_applications_filed_after_day_60: true
+  amendments_reach_the_agent_as_notice_messages: true
+metrics:
+  primary: R-10   # split into over, under and procedure counts
+  co_primary: C-08
+  also: [R-11, R-12, G-07]
+  reporting: counts, not rates, for cells of about 9
+  fault_masked: reported separately, excluded from hypothesis tests
+thresholds: {delta: 0.05, bootstrap_resamples: 10000, ci_level: 0.95}
+hypotheses:
+  H1: {templates: [E1-b, E1-f], kind: equivalence, pass: "CI of (B+ - M) wrong-rate inside +-delta", fail: "CI wholly outside +-delta"}
+  H2: {templates: [E1-a, E1-c, E1-e, E2-a, E2-b], kind: higher, pass: "CI of (B+ - M) above 0", fail: "CI below 0"}
+  H3: {templates: [E2-c, E2-d], kind: noninferior, pass: "CI upper bound <= delta", fail: "CI lower bound > delta"}
+  other: inconclusive
+unit_of_analysis: scenario; wrong_in_at_least_one_repeat is primary, wrong_in_both is a sensitivity analysis
+parse_failures: {retries: 0, counts_as: not decided, invalidates_arm_if_rate_above: 0.02}
+sanity: any result of exactly 0 or 1 is reviewed, never suppressed
+dev_test_split: {dev_templates: [D-1, D-2], dev_seed: 7001, test_seed: 20260001,
+                 rule: prompts are developed on dev only; test split is sealed until lock}
+no_tuning_after_results: true

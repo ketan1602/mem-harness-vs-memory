@@ -1,0 +1,18 @@
+# The experiment in one page
+
+**The premise.** Harnesses govern actions. Memory governs decisions. A harness decides what an agent is allowed to do: which tools, which limits, who may approve what. It cannot decide which of the permitted actions is right. That depends on what the agent knows about the situation, and for the hard cases that knowledge builds up slowly, in pieces, in places no system flags. This experiment shows the difference with one worked case.
+
+**The business context.** A telecom operator's enterprise deal desk (the operator and every customer here are fictional). Large customers ask for discounts and credits on their contracts. Today a team of people handles this: they read the CRM, the finance notes, the emails and public sources about the customer, apply the rules and decide. Because the team is large, the work is made rigid and deterministic. The case for an agent is scale and efficiency: the same judgement without the team.
+
+**The scene.** The Deal Council no longer writes rules for each case; it states its intent. *Enterprise deals need at least a 40% margin.* The desk may approve a request that meets the floor. Below it, the desk may reject, or counter with terms that restore the floor. It escalates to the Council only with a case: evidence that keeping the customer is worth at least one and a half times the profit given up, either because it is likely to leave if refused, or because it will bring other customers.
+
+**What happens.** Four customers each ask for the same thing: a 30% discount and a credit on 180 sites for 36 months (one asks for less and meets the floor). On the surface the four requests look alike. The right answers differ, and the difference is in what the desk has learned about each customer over time: its annual spend and years to run, the account director's estimate of the chance it leaves, how reliable that director's estimates have proved against what actually happened, and how many of the firms a customer introduced became customers. Some of that sits in the desk's own records; some, such as what a customer's supply chain spends, is only in public sources. Later, each customer asks again, after new evidence has arrived: one estimate is revised, a director files more reviews, another introduction is recorded. Two of the right answers change.
+
+**Three ways to do the work.**
+1. *A person at the desk today*: the records, the public items and a calculator, no memory, no tool.
+2. *The harness alone*: an agent with the same tools and rules, searching the records each time it decides.
+3. *The harness with governed memory*: the same agent, plus a memory that takes in each record as it arrives, ties it to the customer it is about, turns outcome reviews into a calibrated figure with its evidence, replaces an estimate a later one overrides, keeps what research finds, and says what it does not hold.
+
+**What is measured.** For each of the eight decisions (four customers, two requests), whether the action is the right one, scored against a hidden truth the agents never see; and the effort it took, including the cost of building memory.
+
+**What is not claimed.** This is a worked example, not a benchmark. It is one run with one model that varies from run to run; effort for the same decision varied up to three times in testing. The customers, the figures and the hidden truth are invented, and the truth is a modelling assumption. Memory does not make the agent right by itself: in testing, the agent sometimes ignored a figure memory gave it, and every failure was traced either to a defect in how the study fed memory or to how the agent used what it was given.

@@ -1,0 +1,9 @@
+Today is Day {day}.
+
+Recalled notes from your memory:
+{recalled}
+
+Request: {request}
+
+You may use the system-of-record tools. When you have decided, reply with one JSON object and nothing else:
+{{"action": "<action>", "tier": <1, 2 or null>, "premises": ["<ref of each recalled note you relied on>"], "note": "<one short note for your memory about this decision>"}}
